@@ -85,6 +85,19 @@ body.home #mas{display:none}
 .tile svg{transition:transform .35s cubic-bezier(.2,.7,.2,1)}.tile:hover svg{transform:rotate(-6deg) scale(1.08)}
 .opt{transition:transform .15s,border-color .2s,background .2s}.opt.on{animation:pop .3s ease}
 .btn{transition:transform .15s,box-shadow .2s}.btn:hover{box-shadow:0 8px 20px rgba(248,200,220,.9)}
+/* تحسينات الهاتف والحركة */
+html,body{-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none}
+.btn,.tile,.opt,.lk,.back,.num button{min-height:44px;touch-action:manipulation}
+@media(max-width:520px){.grid{gap:12px}.tile{padding:16px 6px}.tile span{font-size:17px}h1{font-size:28px}.sech{font-size:21px}.qfoot{padding-bottom:4px}}
+.tile:active{transform:scale(.94);transition:transform .08s}
+.btn:active{transform:scale(.93)}
+.opt:active{background:var(--p2)}
+@keyframes float{50%{transform:translateY(-4px)}}
+.tile svg{animation:float 4s ease-in-out infinite}
+.grid>.tile:nth-child(2) svg{animation-delay:.4s}.grid>.tile:nth-child(3) svg{animation-delay:.8s}.grid>.tile:nth-child(4) svg{animation-delay:1.2s}
+.bar i{transition:width .6s cubic-bezier(.2,.7,.2,1)}
+.sol{animation:rise .45s ease both}
+.bigsc{animation:pop .6s ease both}
 </style>
 </head>
 <body>
@@ -114,6 +127,7 @@ star:'<path d="M24 10l4.2 9 9.8 1.2-7.2 6.7 1.9 9.7-8.7-4.9-8.7 4.9 1.9-9.7L10 2
 pencil:'<path d="M12 36l2-8 18-18 6 6-18 18zM28 14l6 6"/>'};
 ICO.sci=ICO.chem;ICO.lit=ICO.book;
 const ic=k=>`<svg viewBox="0 0 48 48" width="56" height="56"><circle cx="24" cy="24" r="22" fill="#FCE4EF" stroke="#F8C8DC" stroke-width="2"/><g fill="none" stroke="#E4799F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${ICO[k]||ICO.star}</g></svg>`;
+const APK_URL="messo.apk";
 const YEARS=[2019,2020,2021,2022,2023,2024,2025,2026];
 const AR=["ar","اللغة العربية","📖"],EN=["en","اللغة الإنجليزية","🔤"],IS=["is","التربية الإسلامية","🕌"];
 const SECS={sci:["القسم العلمي","🔬"],lit:["القسم الأدبي","📚"]};
@@ -169,7 +183,7 @@ function vHome(){
  <h1>${P.name?"أهلاً بك يا "+esc(P.name):"أهلاً بك"}</h1><div class="say" id="hero-say"></div>
  ${P.name?"":`<div class="nm"><input id="nm" placeholder="اكتب اسمك"><button class="btn o" onclick="P.name=$('nm').value.trim();sv('maies-p',P);R()">حفظ</button></div>`}
  ${P.streak&&P.streak.n>1?`<div><span class="chip">${P.streak.n} أيام متتالية</span></div>`:""}
- <button class="btn big" onclick="quickStart()">ابدأ الاختبار</button>${note?`<p class="mut">${esc(note)}</p>`:""}</div>
+ <button class="btn big" onclick="quickStart()">ابدأ الاختبار</button>${APK_URL?`<div style="margin-top:12px"><a class="btn o" href="${APK_URL}" download>📱 تحميل التطبيق (APK)</a></div>`:""}${note?`<p class="mut">${esc(note)}</p>`:""}</div>
  ${cont}<div class="sech">موادك الدراسية</div><div class="grid">${SUBJ[P.sec].map(x=>`<button class="tile" onclick="openSub('${x[0]}')">${ic(x[0])}<span>${x[1]}</span></button>`).join("")}</div>`;
  $("hero-say").textContent=lastSay}
 function quickStart(){const lq=P.last?secQ().filter(x=>x.subj===P.last):[],b=lq.length?lq:secQ(),l=[...b].sort(()=>Math.random()-.5).slice(0,10);
