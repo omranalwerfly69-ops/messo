@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>منصة اختبر نفسك - الشهادة الثانوية الليبية</title>
+<meta name="claude:search" content="منصة اختبارات لطلبة الشهادة الثانوية الليبية القسمين العلمي والأدبي. يختار الطالب قسمه ثم المادة ثم يختبر نفسه بأسئلة السنوات 2019 إلى 2026 مصنفة بالسنة والباب والوحدة والدرس ونوع السؤال، مع الحل النموذجي والمصدر ومؤقت اختياري ومراجعة قبل التسليم. بألوان وردية باستيل مع أرنب مساعد لطيف، تصميم Maies.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--card:#fff;--ink:#4d2e40;--mut:#a3808f;--pk:#d9709b;--p1:#F8C8DC;--p2:#FCE4EF;--bt:#F8C8DC;--soft:#FCE4EF;--pk2:#FCE4EF;--line:#f9d5e3;--ok:#3f9d6b;--no:#d1495b;--sh:0 8px 28px rgba(248,200,220,.4);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font-family:'Amiri','Traditional Arabic',serif;font-size:18px;line-height:1.8}
+.top{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:56px 1fr 96px;align-items:center;padding:6px 12px;background:rgba(255,255,255,.93);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.back{background:none;border:0;color:var(--pk);cursor:pointer;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center}.back:hover{background:var(--p2)}
+.logo{display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}.logo svg{width:36px;height:36px}
+.logo b{font-family:'Aref Ruqaa','Amiri',serif;font-size:26px;color:var(--pk);line-height:1}
+#secsel{width:auto;border-radius:999px;color:var(--pk);font-weight:700;padding:3px 10px}
+.wrap{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:18px 16px}
+.hero{text-align:center;padding:8px 0 18px}
+.hb{width:132px;height:132px;display:block;margin:0 auto;animation:bob 3.2s ease-in-out infinite;cursor:pointer}
+h1{font-family:'Aref Ruqaa','Amiri',serif;font-size:34px;margin:4px 0;color:var(--ink);line-height:1.4}
+.say{display:inline-block;min-height:30px;background:var(--p2);color:var(--pk);border-radius:999px;padding:0 18px;margin:4px 0 14px}
+.nm{display:flex;gap:8px;justify-content:center;margin-bottom:12px}
+.chip{display:inline-block;background:var(--p2);color:var(--pk);border-radius:999px;padding:0 14px;font-size:15px;margin:0 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:16px;margin-bottom:14px;box-shadow:var(--sh)}
+.c{text-align:center}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.g2{grid-template-columns:1fr 1fr}
+@media(min-width:560px){.grid{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:1fr 1fr}}
+.tile{display:flex;flex-direction:column;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:26px;padding:18px 8px;cursor:pointer;font:inherit;font-size:19px;font-weight:700;color:var(--ink);box-shadow:var(--sh);transition:transform .2s,box-shadow .2s}
+.tile:hover{transform:translateY(-4px)}.tile:active{transform:scale(.95)}.tile svg{width:54px;height:54px}
+.sech{font-family:'Aref Ruqaa','Amiri',serif;color:var(--pk);font-size:23px;margin:18px 4px 10px}
+.btn{background:var(--p1);color:var(--ink);border:0;border-radius:999px;padding:8px 24px;font:inherit;font-weight:700;cursor:pointer;transition:transform .15s}
+.btn:hover{transform:scale(1.04)}.btn:active{transform:scale(.95)}.btn:disabled{opacity:.45}
+.btn.o{background:#fff;color:var(--pk);border:1px solid var(--p1)}
+.btn.big{padding:12px 44px;font-size:21px;box-shadow:0 6px 18px rgba(248,200,220,.8)}
+.lk{background:none;border:0;color:var(--pk);font:inherit;font-size:16px;cursor:pointer;padding:2px 8px}.lk:hover{text-decoration:underline}
+select,input,textarea{font:inherit;color:var(--ink);background:#fff;border:1px solid var(--p1);border-radius:14px;padding:6px 12px;max-width:100%}
+textarea{width:100%}label{display:inline-flex;gap:6px;align-items:center}
+h2{font-family:'Aref Ruqaa','Amiri',serif;color:var(--pk);margin:2px 0 8px;font-size:25px;line-height:1.4}
+.mut{color:var(--mut);font-size:16px}.sm{font-size:14px}
+.bar{height:14px;background:var(--p2);border-radius:20px;overflow:hidden}.bar.thin{height:8px}.bar i{display:block;height:100%;background:var(--p1);border-radius:20px}
+.crow{display:flex;align-items:center;gap:12px}.crow svg{width:48px;height:48px;flex:none}.cm{flex:1;min-width:0}
+.links{display:flex;gap:10px;justify-content:center;margin-top:6px;flex-wrap:wrap}
+.hint{background:var(--p2);border-radius:16px;padding:4px 14px;margin-top:10px;font-size:16px}
+.shead{display:flex;align-items:center;gap:12px;margin:4px 0 14px}.shead svg{width:58px;height:58px}.shead h2{margin:0}
+details.card summary{cursor:pointer;color:var(--pk);font-weight:700}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}.row>div{display:flex;flex-direction:column;font-size:14px;color:var(--mut)}
+.row:has(>div:not(.bar)){flex-direction:column;align-items:stretch;gap:18px;max-width:520px}
+.row:has(>div:not(.bar))>div{font-size:17px;color:var(--ink);font-weight:700;gap:5px}
+.row:has(>div:not(.bar)) select,.row:has(>div:not(.bar)) input{width:100%;padding:10px 14px;font-weight:400}
+.tag{background:var(--p2);color:var(--pk);border-radius:20px;padding:0 12px;font-size:14px}
+.qtop{display:flex;align-items:center;gap:10px;margin:2px 0 12px}
+.qnav{display:flex;gap:10px;margin:12px 0}.qnav .btn{flex:1}
+.qfoot{display:flex;justify-content:space-between;align-items:center}
+.q{white-space:pre-wrap;font-size:21px;margin:10px 0}
+.opt{display:block;width:100%;text-align:right;background:#fff;border:1px solid var(--line);border-radius:18px;padding:11px 16px;margin:8px 0;font:inherit;color:var(--ink);cursor:pointer;transition:transform .15s}
+.opt:active{transform:scale(.98)}.opt.on{border-color:var(--pk);background:var(--p2);font-weight:700}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,#fff)}.opt.no{border-color:var(--no);background:color-mix(in srgb,var(--no) 15%,#fff)}
+.num{display:flex;flex-wrap:wrap;gap:8px}.num button{width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;cursor:pointer}
+.num .a{background:var(--p1);border-color:var(--pk)}.num .f{outline:3px solid #ffd77a}
+.sol{background:var(--p2);border-right:4px solid var(--p1);border-radius:14px;padding:8px 14px;margin-top:10px;white-space:pre-wrap}
+.tm{font-weight:700;color:var(--pk);font-size:22px}
+.bigsc{font-family:'Aref Ruqaa','Amiri',serif;font-size:60px;color:var(--pk);line-height:1.2}.bigsc small{font-size:22px;color:var(--mut)}
+footer{text-align:center;padding:24px 16px 170px}.by{font-style:italic;color:#e3a3bf;font-size:15px;letter-spacing:.5px}
+#mas{position:fixed;bottom:calc(10px + env(safe-area-inset-bottom,0px));left:10px;z-index:9;pointer-events:none;animation:bob 3s ease-in-out infinite}
+body.home #mas{display:none}
+#msv{width:100px;height:100px;display:block;cursor:pointer;pointer-events:auto;transform-origin:bottom center}
+.hop{animation:hop .5s!important}
+#bub{position:absolute;bottom:104px;left:6px;background:#fff;border:2px solid var(--p1);border-radius:18px 18px 18px 4px;padding:3px 14px;font-size:15px;width:max-content;max-width:190px;box-shadow:var(--sh);opacity:0;transition:opacity .3s}#bub.on{opacity:1}
+.eye{transform-origin:center;transform-box:fill-box;animation:blink 4s infinite}
+.fx{position:fixed;bottom:-30px;pointer-events:none;z-index:0;opacity:.75;animation:up linear forwards}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes bob{50%{transform:translateY(-6px)}}
+@keyframes hop{35%{transform:translateY(-40px) scale(1.1) rotate(-4deg)}65%{transform:translateY(-8px) scale(.96) rotate(3deg)}}
+@keyframes up{to{transform:translateY(-110vh) rotate(60deg);opacity:0}}
+@media(max-width:520px){#msv{width:76px;height:76px}#bub{bottom:80px;max-width:160px}.hb{width:112px;height:112px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="bb" viewBox="0 0 100 100"><g transform="rotate(-9 34 34)"><ellipse cx="34" cy="20" rx="8.5" ry="22" fill="currentColor" stroke="#f3b6cf" stroke-width="2"/><ellipse cx="34" cy="22" rx="4" ry="15" fill="#FCE4EF"/></g><g transform="rotate(9 66 34)"><ellipse cx="66" cy="20" rx="8.5" ry="22" fill="currentColor" stroke="#f3b6cf" stroke-width="2"/><ellipse cx="66" cy="22" rx="4" ry="15" fill="#FCE4EF"/></g><ellipse cx="50" cy="63" rx="34" ry="26" fill="currentColor" stroke="#f3b6cf" stroke-width="2"/><g transform="translate(70 42) rotate(15)"><path d="M0 0L-9-6V6zM0 0L9-6V6z" fill="#F8C8DC" stroke="#e79ab9" stroke-width="1.2" stroke-linejoin="round"/><circle r="2.4" fill="#e98fb1"/></g><g class="eye"><circle cx="37" cy="64" r="4.3" fill="#3b2330"/><circle cx="38.4" cy="62.6" r="1.4" fill="#fff"/></g><g class="eye"><circle cx="63" cy="64" r="4.3" fill="#3b2330"/><circle cx="64.4" cy="62.6" r="1.4" fill="#fff"/></g><ellipse cx="27" cy="72" rx="6.5" ry="4" fill="#F8C8DC"/><ellipse cx="73" cy="72" rx="6.5" ry="4" fill="#F8C8DC"/><path d="M48 68.5h4l-2 2.4z" fill="#ee9bb8"/><ellipse cx="39" cy="89" rx="7" ry="4.5" fill="currentColor" stroke="#f3b6cf" stroke-width="2"/><ellipse cx="61" cy="89" rx="7" ry="4.5" fill="currentColor" stroke="#f3b6cf" stroke-width="2"/></symbol><symbol id="mh" viewBox="0 0 100 100"><path d="M45 72 Q47.5 76 50 72 Q52.5 76 55 72" fill="none" stroke="#3b2330" stroke-width="1.7" stroke-linecap="round"/></symbol><symbol id="ms" viewBox="0 0 100 100"><path d="M45 75 Q47.5 71.5 50 75 Q52.5 71.5 55 75" fill="none" stroke="#3b2330" stroke-width="1.7" stroke-linecap="round"/></symbol></defs></svg>
+<div class="top"><button class="back" id="hb" onclick="go('home')" aria-label="رجوع"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button><div class="logo" onclick="go('home')"><svg viewBox="0 0 100 100" style="color:#fff"><use href="#bb"/><use href="#mh"/></svg><b>اختبر نفسك</b></div><select id="secsel" onchange="setSec(this.value)"><option value="sci">علمي</option><option value="lit">أدبي</option></select></div>
+<div class="wrap" id="app"></div>
+<footer><div class="by" dir="ltr">Designed by Maies ♡</div></footer>
+<div id="mas"><div id="bub"></div><svg id="msv" viewBox="0 0 100 100" style="color:#fff" onclick="poke()"><use href="#bb"/><use id="mo" href="#mh"/></svg></div>
+<script>
+const ICO={
+math:'<text x="24" y="32" font-size="24" text-anchor="middle" fill="#E4799F" stroke="none" font-family="Amiri,serif">π</text>',
+phy:'<ellipse cx="24" cy="24" rx="14" ry="6"/><ellipse cx="24" cy="24" rx="14" ry="6" transform="rotate(60 24 24)"/><ellipse cx="24" cy="24" rx="14" ry="6" transform="rotate(120 24 24)"/><circle cx="24" cy="24" r="2" fill="#E4799F"/>',
+chem:'<path d="M19 12h10M21 12v9L13 35a3 3 0 0 0 3 4h16a3 3 0 0 0 3-4l-8-14v-9"/><path d="M17 31h14"/>',
+bio:'<path d="M12 36C12 20 22 12 36 12c0 14-8 24-22 24z"/><path d="M12 36L28 20"/>',
+geo:'<path d="M8 36l10-16 7 10 5-7 10 13z"/>',
+mech:'<circle cx="24" cy="24" r="6"/><circle cx="24" cy="24" r="12"/><path d="M24 8v4M24 36v4M8 24h4M36 24h4M13 13l3 3M32 32l3 3M35 13l-3 3M16 32l-3 3"/>',
+it:'<rect x="9" y="12" width="30" height="20" rx="4"/><path d="M18 38h12M24 32v6"/>',
+ar:'<text x="24" y="33" font-size="26" text-anchor="middle" fill="#E4799F" stroke="none" font-family="Amiri,serif">ع</text>',
+en:'<text x="24" y="31" font-size="20" text-anchor="middle" fill="#E4799F" stroke="none" font-family="Amiri,serif" font-style="italic">Aa</text>',
+is:'<path d="M30 12a13 13 0 1 0 0 24 10 10 0 1 1 0-24z"/><path d="M35 16l1 2.4 2.6.3-2 1.8.6 2.6-2.2-1.3-2.2 1.3.6-2.6-2-1.8 2.6-.3z"/>',
+his:'<path d="M8 18l16-8 16 8zM12 20v14M20 20v14M28 20v14M36 20v14M8 38h32"/>',
+geg:'<circle cx="24" cy="24" r="13"/><ellipse cx="24" cy="24" rx="6" ry="13"/><path d="M11 24h26"/>',
+phi:'<path d="M18 28c-4-3-5-8-2-12a9 9 0 0 1 16 0c3 4 2 9-2 12v4H18z"/><path d="M19 37h10"/>',
+book:'<path d="M10 14c5-2 10-2 14 2 4-4 9-4 14-2v20c-5-2-10-2-14 2-4-4-9-4-14-2z"/><path d="M24 16v20"/>',
+heart:'<path d="M24 36S11 28 11 19a7 7 0 0 1 13-3 7 7 0 0 1 13 3c0 9-13 17-13 17z"/>',
+star:'<path d="M24 10l4.2 9 9.8 1.2-7.2 6.7 1.9 9.7-8.7-4.9-8.7 4.9 1.9-9.7L10 20.2l9.8-1.2z"/>',
+pencil:'<path d="M12 36l2-8 18-18 6 6-18 18zM28 14l6 6"/>'};
+ICO.sci=ICO.chem;ICO.lit=ICO.book;
+const ic=k=>`<svg viewBox="0 0 48 48" width="56" height="56"><circle cx="24" cy="24" r="22" fill="#FCE4EF" stroke="#F8C8DC" stroke-width="2"/><g fill="none" stroke="#E4799F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${ICO[k]||ICO.star}</g></svg>`;
+const YEARS=[2019,2020,2021,2022,2023,2024,2025,2026];
+const AR=["ar","اللغة العربية","📖"],EN=["en","اللغة الإنجليزية","🔤"],IS=["is","التربية الإسلامية","🕌"];
+const SECS={sci:["القسم العلمي","🔬"],lit:["القسم الأدبي","📚"]};
+const SUBJ={sci:[["math","الرياضيات","📐"],["phy","الفيزياء","⚛️"],["chem","الكيمياء","🧪"],["bio","الأحياء","🧬"],["geo","الجيولوجيا","🌋"],["mech","الميكانيكا","⚙️"],["it","تقنية المعلومات","💻"],AR,EN,IS],
+ lit:[["his","التاريخ","🏛️"],["geg","الجغرافيا","🗺️"],["phi","الفلسفة وعلم الاجتماع","💭"],AR,EN,IS]};
+const TYPES={mcq:"اختيار من متعدد",tf:"صح أم خطأ",essay:"مقالي"};
+/* قاعدة الأسئلة: لا توجد أسئلة مخترعة. تُملأ من ملفات الامتحانات الرسمية.
+   شكل السؤال: {id,sec,subj,year,chapter,unit,lesson,type,q,opts:[],ans:رقم من 0,sol,src} */
+const BASE=[];
+/* فهرس كتاب الرياضيات الصف الثالث الثانوي (طبعة 24-25) كما ورد في الكتاب */
+const CUR={"sci-math":[
+["الفصل 1: المحددات والمصفوفات",["1-1 المحددات","2-1 محدد الرتبة الثالثة","3-1 العوامل المرافقة لعناصر محدد من الرتبة الثالثة","4-1 بعض خواص المحددات","5-1 المصفوفات","6-1 الصورة العامة للمصفوفات","7-1 مفاهيم أساسية","8-1 العمليات على المصفوفات","9-1 قابلية الضرب لمصفوفتين","10-1 محورة المصفوفة"]],
+["الفصل 2: المتطابقات المثلثية",["1-2 تعريف الزوايا المركبة","2-2 ضعف ومضاعفات الزوايا","3-2 المقدار أ جتا θ ± ب جا θ","4-2 حل المعادلة المثلثية أ جتا θ + ب جا θ = د","5-2 إثبات المتطابقات المثلثية"]],
+["الفصل 3: المزيد من التفاضل",["1-3 المشتقات العليا للدالة","2-3 تفاضل حاصل الضرب","3-3 تفاضل خارج القسمة","4-3 تفاضل الدوال الضمنية","5-3 ميل المنحنى"]],
+["الفصل 4: تطبيقات على التفاضل",["1-4 المعدلات الزمنية","2-4 القيم التقريبية","3-4 النقط الحرجة","4-4 نقطة الانقلاب","5-4 مسائل على القيم العظمى والصغرى","6-4 السرعة والعجلة"]],
+["الفصل 5: تطبيقات على التكامل",["1-5 المساحة بين منحنى ومحور السينات","2-5 المساحة بين منحنى ومحور الصادات","3-5 المساحة كمجموع","4-5 حجم المجسم الناشئ من الدوران","5-5 الحركة في خط مستقيم"]],
+["الفصل 6: تفاضل وتكامل الدوال المثلثية",["1-6 مفاهيم أساسية","2-6 مشتقة دالة الجيب","3-6 مشتقة دالة جيب التمام","4-6 مشتقة دالة الظل","5-6 مشتقة الدوال المثلثية للزوايا المركبة","6-6 مشتقة الدوال الضمنية التي تحوي نسبا مثلثية","7-6 تكامل جا س، جتا س، قا² س","8-6 تكامل جا أ س، جتا أ س، قا² أ س حيث أ ثابت","9-6 تكامل جا (أ س + ب)، جتا (أ س + ب)، قا² (أ س + ب)","10-6 مشتقات جاⁿ س، جتاⁿ س، ظاⁿ س"]],
+["الفصل 7: تفاضل وتكامل الدوال اللوغاريتمية والأسية",["1-7 مفاهيم أساسية للثابت الأسي هـ","2-7 المعامل التفاضلي للدالة لو س","3-7 تفاضل الدوال اللوغاريتمية","4-7 تكامل الصورة (أ س + ب)⁻¹ دس","5-7 تفاضل الدالة الأسية","6-7 تكامل الدالة الأسية"]],
+["الفصل 8: المتجهات",["1-8 تمثيل المتجهات","2-8 جمع وطرح المتجهات","3-8 المضاعف العددي (الاتجاهي) للمتجه","4-8 مقدار المتجه","5-8 متجه الوضع"]]],
+"sci-bio":[
+["الوحدة 1: الكائنات الدقيقة وتطبيقاتها في التقانة الحيوية",["1-1 الكائنات الدقيقة","2-1 دور الكائنات الدقيقة في التحلل","3-1 التقانة الحيوية"]],
+["الوحدة 2: علم البيئة",["1-2 ما علم البيئة؟","2-2 المنظومة البيئية","3-2 دوران المواد المغذية في الطبيعة","4-2 التطفل"]],
+["الوحدة 3: تأثيرات النشاط الإنساني على المنظومة البيئية",["1-3 إزالة الغابات","2-3 التلوث","3-3 حفظ الموارد الطبيعية"]],
+["الوحدة 4: التكاثر في النباتات",["1-4 التكاثر اللاجنسي","2-4 التكاثر الجنسي في النباتات الزهرية","3-4 تغير شكل النباتات أثناء النمو"]],
+["الوحدة 5: التكاثر الجنسي في الحيوانات",["1-5 ملامح التكاثر الجنسي في الحيوانات","2-5 التكاثر في الإنسان","3-5 الأمراض المنقولة جنسياً"]],
+["الوحدة 6: الوراثة",["1-6 الوراثة أحادية الهجين: الماضي والحاضر","2-6 الأليلات المتعددة","3-6 الطفرات","4-6 التغاير (التباين) المتصل وغير المتصل","5-6 الانتخاب","6-6 الهندسة الوراثية"]]]};
+const chs=()=>CUR[P.sec+"-"+sub]||null;
+const chL=sq=>chs()?chs().map(c=>[c[0],c[0]]):uniq(sq,"chapter").map(x=>[x,x]);
+const leL=sq=>{const c=chs();if(!c)return uniq(sq,"lesson").map(x=>[x,x]);const ls=F.chapter?(c.find(z=>z[0]===F.chapter)||[0,[]])[1]:c.flatMap(z=>z[1]);return ls.map(x=>[x,x])};
+function fillL(){const c=chs().find(z=>z[0]===$("fc").value);$("fl").innerHTML=c[1].map(l=>`<option>${esc(l)}</option>`).join("")}
+const ld=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let P=ld("maies-p",{name:"",sec:"",hist:[],done:{}}),UQ=ld("maies-uq",[]),view=P.sec?"home":"sec",sub=null,F={},S=null,tmr=null;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const all=()=>[...BASE,...UQ];
+const secQ=()=>all().filter(x=>x.sec===P.sec);
+const subName=id=>(SUBJ[P.sec].find(s=>s[0]===id)||[0,id])[1];
+let note="";const OP={};
+const det=(id,t,b)=>`<details class="card" ${OP[id]?"open":""} ontoggle="OP['${id}']=this.open"><summary>${t}</summary>${b}</details>`;
+function go(v){view=v;note="";if(v!=="quiz"){clearInterval(tmr)}R();window.scrollTo(0,0)}
+function R(){const h=view==="home"||view==="subs";document.body.classList.toggle("home",h);$("hb").style.visibility=(h||view==="sec")?"hidden":"visible";$("secsel").style.visibility=view==="sec"?"hidden":"visible";if(P.sec)$("secsel").value=P.sec;({sec:vSec,home:vHome,subs:vHome,subj:vSubj,quiz:vQuiz,rev:vRev,res:vRes,hist:vHist})[view]();mood(view)}
+
+function vSec(){$("app").innerHTML=`<div class="hero"><svg class="hb" viewBox="0 0 100 100" style="color:#fff"><use href="#bb"/><use href="#mh"/></svg><h1>أهلاً بك</h1><p class="mut">اختر قسمك لنبدأ</p></div><div class="grid g2">${Object.entries(SECS).map(([k,v])=>`<button class="tile" onclick="setSec('${k}')">${ic(k)}<span>${v[0]}</span></button>`).join("")}</div>`}
+function setSec(k){if(P.sec!==k)P.last="";P.sec=k;sv("maies-p",P);go("home")}
+function vHome(){
+ const sq=secQ(),wrong=sq.filter(x=>P.done[x.id]===false).length,ls=P.last&&SUBJ[P.sec].find(x=>x[0]===P.last);
+ let cont="";
+ if(ls||wrong||P.hist.length){
+  const t=ls?sq.filter(x=>x.subj===P.last):[],d=t.filter(x=>x.id in P.done).length,pc=t.length?Math.round(d/t.length*100):0;
+  cont=`<div class="card">${ls?`<div class="mut sm">واصل دراستك</div><div class="crow">${ic(P.last)}<div class="cm"><b>${esc(ls[1])}</b><div class="bar thin"><i style="width:${pc}%"></i></div></div><button class="btn" onclick="openSub('${P.last}')">واصل</button></div>${smart()}`:""}<div class="links">${wrong?`<button class="lk" onclick="reviewWrong()">راجع أخطائي (${wrong})</button>`:""}${P.hist.length?`<button class="lk" onclick="go('hist')">آخر الاختبارات</button>`:""}</div></div>`}
+ $("app").innerHTML=`<div class="hero"><svg id="hsv" class="hb" viewBox="0 0 100 100" style="color:#fff" onclick="poke()"><use href="#bb"/><use id="mo2" href="#mh"/></svg>
+ <h1>${P.name?"أهلاً بك يا "+esc(P.name):"أهلاً بك"}</h1><div class="say" id="hero-say"></div>
+ ${P.name?"":`<div class="nm"><input id="nm" placeholder="اكتب اسمك"><button class="btn o" onclick="P.name=$('nm').value.trim();sv('maies-p',P);R()">حفظ</button></div>`}
+ ${P.streak&&P.streak.n>1?`<div><span class="chip">${P.streak.n} أيام متتالية</span></div>`:""}
+ <button class="btn big" onclick="quickStart()">ابدأ الاختبار</button>${note?`<p class="mut">${esc(note)}</p>`:""}</div>
+ ${cont}<div class="sech">موادك الدراسية</div><div class="grid">${SUBJ[P.sec].map(x=>`<button class="tile" onclick="openSub('${x[0]}')">${ic(x[0])}<span>${x[1]}</span></button>`).join("")}</div>`;
+ $("hero-say").textContent=lastSay}
+function quickStart(){const lq=P.last?secQ().filter(x=>x.subj===P.last):[],b=lq.length?lq:secQ(),l=[...b].sort(()=>Math.random()-.5).slice(0,10);
+ if(!l.length){note="لا توجد أسئلة بعد. ستظهر هنا بمجرد إضافتها من ملفات الامتحانات.";R();return}
+ sub=lq.length?P.last:l[0].subj;S={l,i:0,a:{},f:{},m:{},end:0,fin:false,title:lq.length?"":"اختبار سريع"};view="quiz";R()}
+function vSubs(){vHome()}
+function openSub(id){sub=id;P.last=id;sv("maies-p",P);F={year:"",chapter:"",unit:"",lesson:"",type:"",n:"0",shuf:true,timer:false,min:30};go("subj")}
+const uniq=(a,k)=>[...new Set(a.map(x=>x[k]).filter(Boolean))];
+const pool=()=>secQ().filter(x=>x.subj===sub&&["year","chapter","unit","lesson","type"].every(k=>!F[k]||String(x[k])===F[k]));
+function sel(k,t,opts){return `<div>${t}<select onchange="F.${k}=this.value;${k==="chapter"?"F.lesson='';":""}R()"><option value="">الكل</option>${opts.map(o=>`<option value="${esc(o[0])}" ${F[k]===String(o[0])?"selected":""}>${esc(o[1])}</option>`).join("")}</select></div>`}
+function vSubj(){
+ const sq=secQ().filter(x=>x.subj===sub),p=pool();
+ const flt=`<div class="row">${sel("year","السنة",YEARS.map(y=>[y,y]))}${sel("chapter","الباب",chL(sq))}${uniq(sq,"unit").length?sel("unit","الوحدة",uniq(sq,"unit").map(x=>[x,x])):""}${sel("lesson","الدرس",leL(sq))}${sel("type","نوع السؤال",Object.entries(TYPES))}</div>`;
+ const opt=`<div class="row"><div>عدد الأسئلة<select onchange="F.n=this.value"><option value="0">الكل</option>${[10,20,30,50].map(n=>`<option ${F.n==n?"selected":""}>${n}</option>`).join("")}</select></div><label><input type="checkbox" ${F.shuf?"checked":""} onchange="F.shuf=this.checked"> ترتيب عشوائي</label><label><input type="checkbox" ${F.timer?"checked":""} onchange="F.timer=this.checked;R()"> مؤقت زمني</label>${F.timer?`<div>الدقائق<input type="number" min="1" value="${F.min}" onchange="F.min=+this.value||30"></div>`:""}</div>`;
+ $("app").innerHTML=`<div class="shead">${ic(sub)}<div><h2>${esc(subName(sub))}</h2><div class="mut">${sq.length} سؤال</div></div></div>
+ <div class="card c"><button class="btn big" ${p.length?"":"disabled"} onclick="start()">ابدأ الاختبار</button><p class="mut">${sq.length?p.length+" سؤال مطابق":"لا توجد أسئلة لهذه المادة بعد. تُضاف الأسئلة الحقيقية من ملفات الامتحانات الرسمية فقط."}</p></div>
+ ${det("f","تصفية الأسئلة",flt)}${det("o","إعدادات الاختبار",opt)}${det("a","إضافة سؤال (للمشرف)",addForm())}`}
+function addForm(){return `<div class="row"><div>السنة<select id="fy">${YEARS.map(y=>`<option>${y}</option>`).join("")}</select></div>
+ ${chs()?`<div>الباب<select id="fc" onchange="fillL()">${chs().map(c=>`<option>${esc(c[0])}</option>`).join("")}</select></div><div>الدرس<select id="fl">${chs()[0][1].map(l=>`<option>${esc(l)}</option>`).join("")}</select></div><div>الوحدة<input id="fu"></div>`:`<div>الباب<input id="fc"></div><div>الوحدة<input id="fu"></div><div>الدرس<input id="fl"></div>`}
+ <div>النوع<select id="ft">${Object.entries(TYPES).map(e=>`<option value="${e[0]}">${e[1]}</option>`).join("")}</select></div></div>
+ <textarea id="fq" rows="3" placeholder="نص السؤال"></textarea><textarea id="fo" rows="3" placeholder="الاختيارات: كل اختيار في سطر (للصح/خطأ اتركها فارغة)"></textarea>
+ <div class="row"><div>رقم الإجابة الصحيحة (1 = الأول)<input id="fa" type="number" min="1"></div><div>المصدر<input id="fs" placeholder="مثلاً: امتحان الشهادة 2024 الدور الأول"></div></div>
+ <textarea id="fh" rows="3" placeholder="الحل النموذجي المفصل"></textarea>
+ <div class="row"><button class="btn" onclick="addQ()">حفظ السؤال</button></div>
+ <details><summary class="mut">استيراد أسئلة JSON</summary><textarea id="fj" rows="4"></textarea><button class="btn o" onclick="imp()">استيراد</button></details>`}
+function addQ(){const q=$("fq").value.trim();if(!q)return;const t=$("ft").value,o=$("fo").value.split("\n").map(s=>s.trim()).filter(Boolean),a=(+$("fa").value||1)-1;
+ UQ.push({id:"u"+Date.now(),sec:P.sec,subj:sub,year:+$("fy").value,chapter:$("fc").value.trim(),unit:$("fu").value.trim(),lesson:$("fl").value.trim(),type:t,q,opts:t==="tf"&&!o.length?["صح","خطأ"]:o,ans:a,sol:$("fh").value.trim(),src:$("fs").value.trim()});sv("maies-uq",UQ);R()}
+function imp(){try{const a=JSON.parse($("fj").value);a.forEach((x,i)=>UQ.push({id:"u"+Date.now()+i,sec:P.sec,subj:sub,...x}));sv("maies-uq",UQ);R()}catch(e){alert("صيغة JSON غير صحيحة")}}
+
+function start(){let l=[...pool()];if(F.shuf)l.sort(()=>Math.random()-.5);if(+F.n)l=l.slice(0,+F.n);
+ S={l,i:0,a:{},f:{},m:{},end:F.timer?Date.now()+F.min*60000:0,fin:false};view="quiz";R();
+ if(S.end){clearInterval(tmr);tmr=setInterval(tick,1000)}}
+function tick(){const r=Math.max(0,Math.round((S.end-Date.now())/1000)),e=$("tm");if(e)e.textContent=Math.floor(r/60)+":"+String(r%60).padStart(2,"0");if(!r){clearInterval(tmr);finish()}}
+function opts(x){return x.type==="tf"&&!(x.opts||[]).length?["صح","خطأ"]:(x.opts||[])}
+function meta(x){return [x.year,x.chapter,x.unit,x.lesson,TYPES[x.type]].filter(Boolean).map(t=>`<span class="tag">${esc(t)}</span>`).join(" ")}
+function vQuiz(){const x=S.l[S.i],o=opts(x),n=S.l.length,last=S.i===n-1;
+ $("app").innerHTML=`<div class="qtop"><span class="mut">${S.i+1} / ${n}</span><div class="bar thin" style="flex:1"><i style="width:${(S.i+1)/n*100}%"></i></div>${S.end?`<span class="tm" id="tm"></span>`:""}</div>
+ <div class="card"><div>${meta(x)}</div><div class="q">${esc(x.q)}</div>
+ ${o.length?o.map((t,k)=>`<button class="opt ${S.a[S.i]===k?"on":""}" onclick="S.a[S.i]=${k};R();hop();Math.random()<.35&&say(pick('mid'))">${esc(t)}</button>`).join(""):`<textarea rows="4" placeholder="اكتب إجابتك (للمقارنة بالحل النموذجي لاحقاً)" oninput="S.a[S.i]=this.value">${esc(S.a[S.i]||"")}</textarea>`}</div>
+ <div class="qnav"><button class="btn o" ${S.i?"":"disabled"} onclick="S.i--;R()">السابق</button><button class="btn o" ${last?"disabled":""} onclick="S.i++;R()">التالي</button></div>
+ <div class="qfoot"><button class="lk" onclick="S.f[S.i]=!S.f[S.i];R()">${S.f[S.i]?"إلغاء العلامة":"علّم للمراجعة"}</button><button class="${last?"btn":"lk"}" onclick="go('rev')">مراجعة وتسليم</button></div>`;if(S.end)tick()}
+function vRev(){const n=S.l.length,ans=Object.keys(S.a).filter(k=>S.a[k]!==""&&S.a[k]!=null).length;
+ $("app").innerHTML=`<div class="card"><h2>مراجعة قبل التسليم</h2><p class="mut">أجبت على ${ans} من ${n}. الأرقام الوردية مجابة والمؤطرة عليها علامة.</p>
+ <div class="num">${S.l.map((_,i)=>`<button class="${S.a[i]!=null&&S.a[i]!==""?"a":""} ${S.f[i]?"f":""}" onclick="S.i=${i};go('quiz')">${i+1}</button>`).join("")}</div></div>
+ <div class="qnav"><button class="btn o" onclick="go('quiz')">رجوع للأسئلة</button><button class="btn" onclick="finish()">تسليم الاختبار</button></div>`;
+ if(S.end){clearInterval(tmr);tmr=setInterval(tick,1000)}}
+const okQ=(x,i)=>opts(x).length?S.a[i]===x.ans:S.m[i]===true;
+function finish(){clearInterval(tmr);if(S.fin){go("res");return}S.fin=true;upd();
+ S.l.forEach((x,i)=>{if(opts(x).length)P.done[x.id]=S.a[i]===x.ans});
+ S.hist=true;P.hist.unshift({d:new Date().toLocaleDateString("ar-LY"),s:S.title||subName(sub),t:S.l.length,c:S.l.filter((x,i)=>okQ(x,i)).length});P.hist=P.hist.slice(0,15);sv("maies-p",P);go("res")}
+function mk(i,v){S.m[i]=v;P.done[S.l[i].id]=v;P.hist[0].c=S.l.filter((x,j)=>okQ(x,j)).length;sv("maies-p",P);R()}
+function vRes(){const c=S.l.filter((x,i)=>okQ(x,i)).length,t=S.l.length;
+ $("app").innerHTML=`<div class="hero"><div class="bigsc">${c} <small>من ${t}</small></div><div class="bar"><i style="width:${t?c/t*100:0}%"></i></div></div>`+
+ S.l.map((x,i)=>{const o=opts(x);return `<div class="card"><div class="row"><b>${i+1}.</b>${meta(x)}</div><div class="q">${esc(x.q)}</div>
+ ${o.map((t,k)=>`<div class="opt ${k===x.ans?"ok":S.a[i]===k?"no":""}">${esc(t)}${k===x.ans?" (الصحيحة)":S.a[i]===k?" (إجابتك)":""}</div>`).join("")}
+ ${!o.length&&S.a[i]?`<div class="mut">إجابتك: ${esc(S.a[i])}</div>`:""}
+ <div class="sol"><b>الحل النموذجي:</b>\n${esc(x.sol||"لم يُسجل حل لهذا السؤال بعد.")}</div>
+ <div class="mut">المصدر: ${esc(x.src||"غير محدد")} · سنة الورود: ${esc(x.year)}</div>
+ ${o.length?"":`<div class="row">هل كانت إجابتك صحيحة؟ <button class="btn ${S.m[i]===true?"":"o"}" onclick="mk(${i},true)">نعم</button><button class="btn ${S.m[i]===false?"":"o"}" onclick="mk(${i},false)">لا</button></div>`}</div>`}).join("")+
+ `<div class="qnav"><button class="btn" onclick="go(sub?'subj':'home')">اختبار جديد</button><button class="btn o" onclick="go('home')">الرئيسية</button></div>`}
+function vHist(){$("app").innerHTML=`<h2>آخر الاختبارات</h2>`+(P.hist.length?P.hist.map(h=>`<div class="card"><div class="crow"><div class="cm"><b>${esc(h.s)}</b> <span class="mut">${esc(h.d)}</span><div class="bar thin"><i style="width:${h.t?h.c/h.t*100:0}%"></i></div></div><b>${h.c}/${h.t}</b></div></div>`).join(""):`<div class="card mut">لم تجرِ أي اختبار بعد.</div>`)}
+/* أنظمة ذكية قائمة على قواعد (ليست ذكاء اصطناعي): سلسلة الأيام، مراجعة الأخطاء، اكتشاف نقطة الضعف */
+function upd(){const t=new Date().toDateString(),y=new Date(Date.now()-864e5).toDateString(),s=P.streak||{n:0,last:""};if(s.last!==t){s.n=s.last===y?s.n+1:1;s.last=t}P.streak=s}
+function reviewWrong(){const l=secQ().filter(x=>P.done[x.id]===false);if(!l.length){say("ما عندك أخطاء للمراجعة");return}S={l:l.sort(()=>Math.random()-.5),i:0,a:{},f:{},m:{},end:0,fin:false,title:"مراجعة الأخطاء"};view="quiz";R()}
+let WK=null;
+function smart(){const g={};secQ().forEach(x=>{if(!(x.id in P.done))return;const k=x.subj+"|"+(x.chapter||"");g[k]=g[k]||{n:0,c:0};g[k].n++;if(P.done[x.id])g[k].c++});
+ const a=Object.entries(g).map(([k,v])=>({k,acc:v.c/v.n})).sort((a,b)=>a.acc-b.acc)[0];
+ if(!a||a.acc>=.7)return "";const [s,ch]=a.k.split("|");WK={s,ch};
+ return `<div class="hint">نقطة ضعفك الآن: ${esc(ch||"عام")} في ${esc(subName(s))} (${Math.round(a.acc*100)}%) <button class="lk" onclick="weak()">تدرب عليها</button></div>`}
+function weak(){sub=WK.s;F={year:"",chapter:WK.ch,unit:"",lesson:"",type:"",n:"0",shuf:true,timer:false,min:30};go("subj")}
+/* الشخصية الكيوت والحركات */
+const PH={enter:["يلا ابدا! 🎀","أنت قدّها!","يلا نجيبوا الدرجة الكاملة!","شد حيلك يا بطل!"],start:["ركز معاي، السؤال هذا ساهل!","شد حيلك يا بطل!","يلا ابدا! 🎀"],mid:["ما تستسلمش، باقي شوية!","أنت قدّها!","عاش عليك!","ركز معاي، السؤال هذا ساهل!"],good:["برافو عليك!","عاش عليك!","يلا نجيبوا الدرجة الكاملة!"],bad:["غلطة وتتعلم منها، عادي!","ما تستسلمش، باقي شوية!","شد حيلك يا بطل!"]};
+PH.all=[...new Set(Object.values(PH).flat())];
+const pick=k=>PH[k][Math.floor(Math.random()*PH[k].length)];
+let bt,lv="",lastSay="";
+function say(t,m){if(!t)return;lastSay=t;const b=$("bub");b.textContent=t;b.classList.add("on");clearTimeout(bt);bt=setTimeout(()=>b.classList.remove("on"),3500);const h=m==="sad"?"#ms":"#mh";["mo","mo2"].forEach(i=>{const e=$(i);if(e)e.setAttribute("href",h)});const e=$("hero-say");if(e)e.textContent=t}
+function hop(){document.querySelectorAll("#msv,#hsv").forEach(e=>{e.classList.remove("hop");void e.getBoundingClientRect();e.classList.add("hop")})}
+function poke(){hop();say(pick("all"))}
+function mood(v){if(v===lv)return;lv=v;
+ if(v==="res"){const c=S.l.filter((x,i)=>okQ(x,i)).length,p=S.l.length?c/S.l.length:0;say(pick(p>=.5?"good":"bad"),p>=.5?"":"sad");if(p>=.7)confetti();return}
+ say(v==="quiz"?pick("start"):v==="sec"||v==="home"?pick("enter"):{subs:"اختار مادتك",subj:"جاهز تختبر؟",rev:"راجع إجاباتك قبل التسليم",hist:"شوف تقدمك"}[v])}
+const GL=["♡","★","✎","✿","♥","❀"];
+function fx(n,dur,burst){for(let i=0;i<n;i++){const e=document.createElement("span");e.className="fx";e.textContent=GL[i%GL.length];e.style.cssText=`left:${Math.random()*96}vw;font-size:${12+Math.random()*18}px;color:${i%2?"var(--pk)":"var(--bt)"};animation-duration:${dur+Math.random()*4}s;animation-delay:${burst?Math.random()*.6:0}s`;document.body.appendChild(e);setTimeout(()=>e.remove(),(dur+7)*1000)}}
+function confetti(){fx(40,3,1)}
+document.addEventListener("click",e=>{if(e.target.closest("#msv"))return;if(e.target.closest(".btn,.tile,.opt,.num button")){hop();if(Math.random()<.25)say(pick("mid"))}});
+R();
+</script>
+</body>
+</html>
