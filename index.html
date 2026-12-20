@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>منصة اختبر نفسك - الشهادة الثانوية الليبية</title>
 <meta name="claude:search" content="منصة اختبارات لطلبة الشهادة الثانوية الليبية القسمين العلمي والأدبي. يختار الطالب قسمه ثم المادة ثم يختبر نفسه بأسئلة السنوات 2019 إلى 2026 مصنفة بالسنة والباب والوحدة والدرس ونوع السؤال، مع الحل النموذجي والمصدر ومؤقت اختياري ومراجعة قبل التسليم. بألوان وردية باستيل مع أرنب مساعد لطيف، تصميم Maies.">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#F8C8DC"><link rel="apple-touch-icon" href="icon-192.png"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:#fff;--card:#fff;--ink:#4d2e40;--mut:#a3808f;--pk:#d9709b;--p1:#F8C8DC;--p2:#FCE4EF;--bt:#F8C8DC;--soft:#FCE4EF;--pk2:#FCE4EF;--line:#f9d5e3;--ok:#3f9d6b;--no:#d1495b;--sh:0 8px 28px rgba(248,200,220,.4);
@@ -77,6 +77,14 @@ body.home #mas{display:none}
 @keyframes up{to{transform:translateY(-110vh) rotate(60deg);opacity:0}}
 @media(max-width:520px){#msv{width:76px;height:76px}#bub{bottom:80px;max-width:160px}.hb{width:112px;height:112px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes pop{50%{transform:scale(1.03)}}
+.hero,.tile{animation:rise .55s cubic-bezier(.2,.7,.2,1) both}
+.grid>.tile:nth-child(2){animation-delay:.06s}.grid>.tile:nth-child(3){animation-delay:.12s}.grid>.tile:nth-child(4){animation-delay:.18s}.grid>.tile:nth-child(5){animation-delay:.24s}.grid>.tile:nth-child(6){animation-delay:.3s}
+.card{transition:transform .25s,box-shadow .25s}.card:hover{transform:translateY(-2px)}
+.tile svg{transition:transform .35s cubic-bezier(.2,.7,.2,1)}.tile:hover svg{transform:rotate(-6deg) scale(1.08)}
+.opt{transition:transform .15s,border-color .2s,background .2s}.opt.on{animation:pop .3s ease}
+.btn{transition:transform .15s,box-shadow .2s}.btn:hover{box-shadow:0 8px 20px rgba(248,200,220,.9)}
 </style>
 </head>
 <body>
@@ -186,7 +194,7 @@ function addForm(){return `<div class="row"><div>السنة<select id="fy">${YEA
  <div class="row"><div>رقم الإجابة الصحيحة (1 = الأول)<input id="fa" type="number" min="1"></div><div>المصدر<input id="fs" placeholder="مثلاً: امتحان الشهادة 2024 الدور الأول"></div></div>
  <textarea id="fh" rows="3" placeholder="الحل النموذجي المفصل"></textarea>
  <div class="row"><button class="btn" onclick="addQ()">حفظ السؤال</button></div>
- <details><summary class="mut">استيراد أسئلة JSON</summary><textarea id="fj" rows="4"></textarea><button class="btn o" onclick="imp()">استيراد</button></details>`}
+ <details><summary class="mut">استيراد أسئلة JSON</summary><input type="file" accept=".json,application/json" onchange="loadF(this)"><textarea id="fj" rows="4" placeholder="أو الصق JSON هنا"></textarea><button class="btn o" onclick="imp()">استيراد</button></details>`}
 function addQ(){const q=$("fq").value.trim();if(!q)return;const t=$("ft").value,o=$("fo").value.split("\n").map(s=>s.trim()).filter(Boolean),a=(+$("fa").value||1)-1;
  UQ.push({id:"u"+Date.now(),sec:P.sec,subj:sub,year:+$("fy").value,chapter:$("fc").value.trim(),unit:$("fu").value.trim(),lesson:$("fl").value.trim(),type:t,q,opts:t==="tf"&&!o.length?["صح","خطأ"]:o,ans:a,sol:$("fh").value.trim(),src:$("fs").value.trim()});sv("maies-uq",UQ);R()}
 function imp(){try{const a=JSON.parse($("fj").value);a.forEach((x,i)=>UQ.push({id:"u"+Date.now()+i,sec:P.sec,subj:sub,...x}));sv("maies-uq",UQ);R()}catch(e){alert("صيغة JSON غير صحيحة")}}
@@ -248,6 +256,8 @@ function fx(n,dur,burst){for(let i=0;i<n;i++){const e=document.createElement("sp
 function confetti(){fx(40,3,1)}
 document.addEventListener("click",e=>{if(e.target.closest("#msv"))return;if(e.target.closest(".btn,.tile,.opt,.num button")){hop();if(Math.random()<.25)say(pick("mid"))}});
 R();
+function loadF(el){const f=el.files&&el.files[0];if(!f)return;f.text().then(t=>{$("fj").value=t;imp()}).catch(()=>alert("تعذر قراءة الملف"))}
+if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
 </body>
 </html>
