@@ -98,6 +98,7 @@ html,body{-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none}
 .bar i{transition:width .6s cubic-bezier(.2,.7,.2,1)}
 .sol{animation:rise .45s ease both}
 .bigsc{animation:pop .6s ease both}
+@media(max-width:520px){.top{grid-template-columns:44px 1fr 84px}.logo b{font-size:22px}.hero h1{font-size:26px}.btn.big{width:100%;max-width:320px}.grid{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
@@ -169,7 +170,7 @@ const subName=id=>(SUBJ[P.sec].find(s=>s[0]===id)||[0,id])[1];
 let note="";const OP={};
 const det=(id,t,b)=>`<details class="card" ${OP[id]?"open":""} ontoggle="OP['${id}']=this.open"><summary>${t}</summary>${b}</details>`;
 function go(v){view=v;note="";if(v!=="quiz"){clearInterval(tmr)}R();window.scrollTo(0,0)}
-function R(){const h=view==="home"||view==="subs";document.body.classList.toggle("home",h);$("hb").style.visibility=(h||view==="sec")?"hidden":"visible";$("secsel").style.visibility=view==="sec"?"hidden":"visible";if(P.sec)$("secsel").value=P.sec;({sec:vSec,home:vHome,subs:vHome,subj:vSubj,quiz:vQuiz,rev:vRev,res:vRes,hist:vHist})[view]();mood(view)}
+function R(){const h=view==="home"||view==="subs";document.body.classList.toggle("home",h);$("hb").style.visibility=(h||view==="sec")?"hidden":"visible";$("secsel").style.visibility=view==="sec"?"hidden":"visible";if(P.sec)$("secsel").value=P.sec;({sec:vSec,home:vHome,subs:vHome,subj:vSubj,quiz:vQuiz,rev:vRev,res:vRes,hist:vHist,addq:vAddQ})[view]();mood(view)}
 
 function vSec(){$("app").innerHTML=`<div class="hero"><svg class="hb" viewBox="0 0 100 100" style="color:#fff"><use href="#bb"/><use href="#mh"/></svg><h1>أهلاً بك</h1><p class="mut">اختر قسمك لنبدأ</p></div><div class="grid g2">${Object.entries(SECS).map(([k,v])=>`<button class="tile" onclick="setSec('${k}')">${ic(k)}<span>${v[0]}</span></button>`).join("")}</div>`}
 function setSec(k){if(P.sec!==k)P.last="";P.sec=k;sv("maies-p",P);go("home")}
@@ -183,13 +184,19 @@ function vHome(){
  <h1>${P.name?"أهلاً بك يا "+esc(P.name):"أهلاً بك"}</h1><div class="say" id="hero-say"></div>
  ${P.name?"":`<div class="nm"><input id="nm" placeholder="اكتب اسمك"><button class="btn o" onclick="P.name=$('nm').value.trim();sv('maies-p',P);R()">حفظ</button></div>`}
  ${P.streak&&P.streak.n>1?`<div><span class="chip">${P.streak.n} أيام متتالية</span></div>`:""}
- <button class="btn big" onclick="quickStart()">ابدأ الاختبار</button>${APK_URL?`<div style="margin-top:12px"><a class="btn o" href="${APK_URL}" download>📱 تحميل التطبيق (APK)</a></div>`:""}${note?`<p class="mut">${esc(note)}</p>`:""}</div>
+ <button class="btn big" onclick="quickStart()">ابدأ الاختبار</button> <button class="btn o" onclick="go('addq')">➕ إضافة أسئلة</button>${APK_URL?`<div style="margin-top:12px"><a class="btn o" href="${APK_URL}" download>📱 تحميل التطبيق (APK)</a></div>`:""}${note?`<p class="mut">${esc(note)}</p>`:""}</div>
  ${cont}<div class="sech">موادك الدراسية</div><div class="grid">${SUBJ[P.sec].map(x=>`<button class="tile" onclick="openSub('${x[0]}')">${ic(x[0])}<span>${x[1]}</span></button>`).join("")}</div>`;
  $("hero-say").textContent=lastSay}
 function quickStart(){const lq=P.last?secQ().filter(x=>x.subj===P.last):[],b=lq.length?lq:secQ(),l=[...b].sort(()=>Math.random()-.5).slice(0,10);
  if(!l.length){note="لا توجد أسئلة بعد. ستظهر هنا بمجرد إضافتها من ملفات الامتحانات.";R();return}
  sub=lq.length?P.last:l[0].subj;S={l,i:0,a:{},f:{},m:{},end:0,fin:false,title:lq.length?"":"اختبار سريع"};view="quiz";R()}
 function vSubs(){vHome()}
+function vAddQ(){if(!sub||!SUBJ[P.sec].find(x=>x[0]===sub))sub=SUBJ[P.sec][0][0];
+ const o=SUBJ[P.sec].map(x=>`<option value="${x[0]}" ${x[0]===sub?"selected":""}>${x[1]}</option>`).join("");
+ $("app").innerHTML=`<div class="shead">${ic('pencil')}<div><h2>إضافة أسئلة</h2><div class="mut">أضف سؤال، أو استورد ملف JSON من جهازك</div></div></div>
+ <div class="card"><div class="row"><div>المادة<select onchange="sub=this.value;R()">${o}</select></div></div></div>
+ <div class="card">${addForm()}</div>
+ <div class="qnav"><button class="btn o" onclick="go('home')">الرئيسية</button></div>`}
 function openSub(id){sub=id;P.last=id;sv("maies-p",P);F={year:"",chapter:"",unit:"",lesson:"",type:"",n:"0",shuf:true,timer:false,min:30};go("subj")}
 const uniq=(a,k)=>[...new Set(a.map(x=>x[k]).filter(Boolean))];
 const pool=()=>secQ().filter(x=>x.subj===sub&&["year","chapter","unit","lesson","type"].every(k=>!F[k]||String(x[k])===F[k]));
